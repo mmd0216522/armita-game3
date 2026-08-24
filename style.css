@@ -1,0 +1,1849 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    font-family:
+        Arial,
+        "Segoe UI",
+        sans-serif;
+
+    background: #050509;
+    color: white;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+#gameScreen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+
+    background: #050509;
+}
+
+
+/* ==================================================
+   صفحه شروع
+================================================== */
+
+#startScreen {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            #25253d 0%,
+            #11111e 32%,
+            #08080e 62%,
+            #030305 100%
+        );
+}
+
+.startGlow {
+    position: absolute;
+
+    width: 65vw;
+    height: 65vw;
+
+    max-width: 500px;
+    max-height: 500px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(160, 150, 210, 0.16),
+            transparent 68%
+        );
+
+    filter: blur(25px);
+
+    animation:
+        breathingGlow 5s ease-in-out infinite;
+}
+
+@keyframes breathingGlow {
+    0%,
+    100% {
+        transform: scale(0.95);
+        opacity: 0.65;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+.startContent {
+    position: relative;
+    z-index: 3;
+
+    width: min(90%, 600px);
+
+    text-align: center;
+
+    animation:
+        startAppear 1.4s ease forwards;
+}
+
+@keyframes startAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.startSmall {
+    margin-bottom: 16px;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    opacity: 0.45;
+}
+
+.startContent h1 {
+    font-size: clamp(30px, 8vw, 48px);
+
+    font-weight: 500;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 16px;
+}
+
+.startContent p {
+    font-size: 15px;
+
+    opacity: 0.55;
+
+    margin-bottom: 35px;
+}
+
+#startButton {
+    border: 1px solid rgba(255,255,255,0.22);
+
+    background:
+        rgba(255,255,255,0.93);
+
+    color: #09090c;
+
+    padding: 14px 42px;
+
+    border-radius: 40px;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 30px rgba(255,255,255,0.08);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#startButton:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 35px rgba(255,255,255,0.12);
+}
+
+#startButton:active {
+    transform: scale(0.95);
+}
+
+
+/* ==================================================
+   اتاق
+================================================== */
+
+.room {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 28%,
+            #45465d 0%,
+            #262635 25%,
+            #13131d 54%,
+            #08080d 100%
+        );
+
+    animation:
+        roomAppear 1s ease;
+}
+
+@keyframes roomAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* نور خیلی نرم محیط */
+
+.room::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 30%,
+            rgba(255,215,155,0.11),
+            transparent 43%
+        );
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/* کف */
+
+.room::after {
+    content: "";
+
+    position: absolute;
+
+    left: -5%;
+    right: -5%;
+    bottom: -3%;
+
+    height: 34%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #1b171a 0%,
+            #100d10 60%,
+            #08070a 100%
+        );
+
+    transform:
+        perspective(500px)
+        rotateX(9deg);
+
+    transform-origin: bottom;
+
+    z-index: 2;
+
+    box-shadow:
+        inset 0 20px 45px rgba(0,0,0,0.18);
+}
+
+
+/* چراغ سقف */
+
+.ceiling-light {
+    position: absolute;
+
+    top: 7%;
+    left: 50%;
+
+    width: 115px;
+    height: 24px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background: #d8c08a;
+
+    box-shadow:
+        0 0 20px #c9b276,
+        0 0 45px rgba(255,220,160,0.23),
+        0 0 100px rgba(255,220,160,0.10);
+
+    z-index: 4;
+
+    animation:
+        ceilingPulse 4s ease-in-out infinite;
+}
+
+@keyframes ceilingPulse {
+    0%,
+    100% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* میز */
+
+.table {
+    position: absolute;
+
+    left: 50%;
+    bottom: 23%;
+
+    transform: translateX(-50%);
+
+    width: 290px;
+    height: 92px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #4a2e21,
+            #2f1d17
+        );
+
+    border-radius: 5px;
+
+    z-index: 8;
+
+    box-shadow:
+        0 18px 35px rgba(0,0,0,0.55),
+        inset 0 1px rgba(255,255,255,0.05);
+}
+
+.table::before,
+.table::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -122px;
+
+    width: 24px;
+    height: 122px;
+
+    background:
+        linear-gradient(
+            to right,
+            #1b100d,
+            #2d1b15,
+            #160c0a
+        );
+}
+
+.table::before {
+    left: 28px;
+}
+
+.table::after {
+    right: 28px;
+}
+
+
+/* کاغذ */
+
+.paper {
+    position: absolute;
+
+    left: 50%;
+    top: 17px;
+
+    width: 76px;
+    height: 50px;
+
+    transform: translateX(-50%) rotate(-2deg);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #efe6d0,
+            #d5cbb5
+        );
+
+    color: #302820;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 10px rgba(0,0,0,0.28);
+
+    z-index: 5;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.paper::after {
+    content: "";
+
+    position: absolute;
+    inset: 4px;
+
+    border:
+        1px solid rgba(80,60,40,0.13);
+
+    pointer-events: none;
+}
+
+.paper:hover {
+    transform:
+        translateX(-50%)
+        translateY(-3px)
+        rotate(-2deg);
+
+    box-shadow:
+        0 12px 20px rgba(0,0,0,0.32);
+}
+
+.paper:active {
+    transform:
+        translateX(-50%)
+        scale(0.95)
+        rotate(-2deg);
+}
+
+.paper span {
+    font-size: 21px;
+}
+
+
+/* چراغ روی میز */
+
+.lamp {
+    position: absolute;
+
+    right: 36px;
+    top: -43px;
+
+    width: 25px;
+    height: 49px;
+
+    background: #262626;
+
+    border-radius: 5px;
+
+    z-index: 5;
+}
+
+.lamp::before {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: -14px;
+
+    transform: translateX(-50%);
+
+    width: 3px;
+    height: 18px;
+
+    background: #222;
+}
+
+.lamp::after {
+    content: "";
+
+    position: absolute;
+
+    left: -11px;
+    bottom: -14px;
+
+    width: 46px;
+    height: 21px;
+
+    border-radius: 50%;
+
+    background: #645338;
+
+    transition:
+        0.6s ease;
+}
+
+.lamp.lampOn::after {
+    background: #ffe3a3;
+
+    box-shadow:
+        0 0 20px #ffe3a3,
+        0 0 50px rgba(255,220,150,0.55),
+        0 0 90px rgba(255,220,150,0.18);
+}
+
+
+/* در */
+
+.door {
+    position: absolute;
+
+    right: 8%;
+    bottom: 28%;
+
+    width: 128px;
+    height: 242px;
+
+    background:
+        linear-gradient(
+            to right,
+            #211411,
+            #39231b,
+            #251612
+        );
+
+    border:
+        6px solid #15100d;
+
+    box-shadow:
+        inset 0 0 0 2px #4c2e22,
+        0 20px 30px rgba(0,0,0,0.45);
+
+    z-index: 8;
+
+    cursor: pointer;
+
+    transition:
+        transform 1s ease,
+        opacity 1s ease;
+}
+
+.door::before {
+    content: "";
+
+    position: absolute;
+
+    left: 15px;
+    top: 20px;
+
+    right: 15px;
+    bottom: 20px;
+
+    border:
+        1px solid rgba(255,255,255,0.04);
+}
+
+.door-handle {
+    position: absolute;
+
+    right: 15px;
+    top: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: #c49e58;
+
+    box-shadow:
+        0 0 5px rgba(196,158,88,0.4);
+}
+
+.door.doorOpen {
+    transform:
+        perspective(600px)
+        rotateY(-55deg)
+        translateX(90px);
+
+    opacity: 0.3;
+}
+
+
+/* عنوان اتاق */
+
+.room-text {
+    position: absolute;
+
+    top: 14%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 90%;
+
+    text-align: center;
+
+    z-index: 7;
+}
+
+.room-text h2 {
+    font-size: 28px;
+
+    font-weight: 400;
+
+    margin-bottom: 9px;
+}
+
+.room-text p {
+    font-size: 14px;
+
+    opacity: 0.52;
+}
+
+
+/* ==================================================
+   نماد دیوار
+================================================== */
+
+.wallSymbol {
+    position: absolute;
+
+    top: 31%;
+    left: 50%;
+
+    width: 82px;
+    height: 95px;
+
+    transform:
+        translate(-50%, 15px)
+        scale(0.92);
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+
+    cursor: pointer;
+
+    z-index: 9;
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.wallSymbol.visible {
+    opacity: 1;
+
+    transform:
+        translate(-50%, 0)
+        scale(1);
+}
+
+.keySymbol {
+    font-size: 39px;
+
+    filter:
+        grayscale(1)
+        brightness(0.8);
+
+    text-shadow:
+        0 0 15px rgba(255,215,140,0.18);
+
+    animation:
+        symbolFloat 3s ease-in-out infinite;
+}
+
+@keyframes symbolFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+.symbolNumber {
+    margin-top: 5px;
+
+    color: #c7b27c;
+
+    font-size: 19px;
+
+    opacity: 0.75;
+}
+
+
+/* ==================================================
+   کشو
+================================================== */
+
+.drawer {
+    position: absolute;
+
+    left: 50%;
+    bottom: 31%;
+
+    width: 108px;
+    height: 39px;
+
+    transform: translateX(-50%);
+
+    background: #2a1812;
+
+    border: 2px solid #4b2c20;
+
+    z-index: 7;
+
+    transition:
+        transform 0.6s ease;
+}
+
+.drawer.open {
+    transform:
+        translateX(-50%)
+        translateY(27px);
+}
+
+.drawerHandle {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 19px;
+    height: 7px;
+
+    transform: translate(-50%,-50%);
+
+    border-radius: 5px;
+
+    background: #ab8149;
+}
+
+
+/* ==================================================
+   لایه‌های پیام
+================================================== */
+
+.storyOverlay,
+.drawerMessage,
+.keyMessage,
+.doorMessage,
+.nightStory {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    background:
+        rgba(0,0,0,0.72);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+}
+
+.storyOverlay {
+    z-index: 50;
+}
+
+.drawerMessage {
+    z-index: 55;
+}
+
+.keyMessage {
+    z-index: 60;
+}
+
+.doorMessage {
+    z-index: 65;
+}
+
+.nightStory {
+    z-index: 70;
+}
+
+.storyOverlay.show,
+.drawerMessage.show,
+.keyMessage.show,
+.doorMessage.show,
+.nightStory.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.storyBox,
+.drawerMessageBox,
+.keyMessageBox,
+.doorMessageBox,
+.nightStoryBox {
+    width: min(90%, 440px);
+
+    padding: 32px 26px;
+
+    border:
+        1px solid rgba(255,255,255,0.06);
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #1b1a20,
+            #121117
+        );
+
+    text-align: center;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.65);
+
+    animation:
+        boxAppear 0.45s ease;
+}
+
+@keyframes boxAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.storyBox p,
+.drawerMessageBox p,
+.keyMessageBox p,
+.doorMessageBox p,
+.nightStoryBox p {
+    font-size: 18px;
+
+    line-height: 2;
+
+    color: #ededed;
+}
+
+.closeStory {
+    position: absolute;
+
+    top: 8px;
+    left: 12px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #8e8e93;
+
+    font-size: 29px;
+
+    cursor: pointer;
+}
+
+.continueButton,
+.drawerMessageBox button,
+.keyMessageBox button,
+.doorMessageBox button,
+.nightStoryBox button {
+    margin-top: 23px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    padding: 11px 29px;
+
+    background: #efefef;
+
+    color: #111;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease;
+}
+
+.continueButton:active,
+.drawerMessageBox button:active,
+.keyMessageBox button:active,
+.doorMessageBox button:active,
+.nightStoryBox button:active {
+    transform: scale(0.94);
+}
+
+.bigKey {
+    font-size: 55px;
+
+    margin-bottom: 10px;
+
+    filter:
+        drop-shadow(0 0 8px rgba(255,220,140,0.25));
+}
+
+
+/* ==================================================
+   سرنخ
+================================================== */
+
+.clue {
+    position: absolute;
+
+    top: 27%;
+    left: 50%;
+
+    transform:
+        translate(-50%, 15px);
+
+    opacity: 0;
+
+    z-index: 45;
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+}
+
+.clue.show {
+    opacity: 1;
+
+    transform:
+        translate(-50%, 0);
+}
+
+.clueText {
+    padding: 14px 20px;
+
+    border-radius: 13px;
+
+    background:
+        rgba(11,11,16,0.92);
+
+    border:
+        1px solid rgba(255,255,255,0.07);
+
+    line-height: 1.9;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,0.35);
+}
+
+
+/* ==================================================
+   پیام کلید
+================================================== */
+
+.keyTaken {
+    position: absolute;
+
+    top: 12%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -10px);
+
+    opacity: 0;
+
+    z-index: 100;
+
+    transition:
+        0.5s ease;
+}
+
+.keyTaken.show {
+    opacity: 1;
+
+    transform:
+        translate(-50%, 0);
+}
+
+.keyTaken > div {
+    padding: 14px 20px;
+
+    border-radius: 13px;
+
+    background:
+        rgba(12,12,16,0.96);
+
+    line-height: 1.8;
+
+    text-align: center;
+
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   مسیر شبانه
+================================================== */
+
+.nightScene {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    touch-action: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #02040d 0%,
+            #071026 38%,
+            #0a1021 66%,
+            #0b080e 100%
+        );
+}
+
+.nightWorld {
+    position: absolute;
+
+    inset: 0;
+
+    transition:
+        transform 0.62s cubic-bezier(.2,.75,.2,1);
+}
+
+
+/* ستاره‌ها */
+
+.stars {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    background-image:
+        radial-gradient(
+            circle at 10px 15px,
+            rgba(255,255,255,0.9) 0 1px,
+            transparent 1.5px
+        ),
+        radial-gradient(
+            circle at 35px 60px,
+            rgba(255,255,255,0.65) 0 1px,
+            transparent 1.5px
+        ),
+        radial-gradient(
+            circle at 65px 30px,
+            rgba(255,255,255,0.7) 0 1px,
+            transparent 1.5px
+        );
+
+    background-size:
+        90px 90px,
+        130px 130px,
+        170px 170px;
+
+    animation:
+        starDrift 20s linear infinite;
+
+    opacity: 0.72;
+}
+
+@keyframes starDrift {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(35px);
+    }
+}
+
+
+/* ماه */
+
+.moon {
+    position: absolute;
+
+    top: 9%;
+    right: 12%;
+
+    width: 82px;
+    height: 82px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 35%,
+            #fffef1,
+            #e4dfca 75%,
+            #cbc6b4 100%
+        );
+
+    box-shadow:
+        0 0 25px rgba(255,255,230,0.25),
+        0 0 70px rgba(255,255,220,0.09);
+
+    z-index: 2;
+}
+
+
+/* هاله مه */
+
+.nightScene::after {
+    content: "";
+
+    position: absolute;
+
+    left: -10%;
+    right: -10%;
+    bottom: 14%;
+
+    height: 25%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(170,180,205,0.03),
+            rgba(170,180,205,0)
+        );
+
+    filter: blur(12px);
+
+    animation:
+        fogMove 9s ease-in-out infinite alternate;
+
+    pointer-events: none;
+
+    z-index: 6;
+}
+
+@keyframes fogMove {
+    from {
+        transform: translateX(-4%);
+    }
+
+    to {
+        transform: translateX(4%);
+    }
+}
+
+
+/* کوه‌ها */
+
+.mountain {
+    position: absolute;
+
+    bottom: 27%;
+
+    width: 0;
+    height: 0;
+
+    border-left: 170px solid transparent;
+    border-right: 170px solid transparent;
+    border-bottom: 190px solid #091021;
+
+    z-index: 2;
+}
+
+.mountain1 {
+    left: 3%;
+}
+
+.mountain2 {
+    right: 7%;
+
+    transform: scale(1.15);
+}
+
+
+/* مسیر */
+
+.path {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    width: 145px;
+    height: 150%;
+
+    transform:
+        translateX(-50%);
+
+    background:
+        linear-gradient(
+            to top,
+            #55473d 0%,
+            #3a312d 30%,
+            #292323 100%
+        );
+
+    clip-path:
+        polygon(
+            0% 100%,
+            100% 100%,
+            64% 0%,
+            36% 0%
+        );
+
+    box-shadow:
+        0 0 30px rgba(0,0,0,0.25);
+
+    z-index: 3;
+}
+
+
+/* چراغ‌ها */
+
+.lampPost {
+    position: absolute;
+
+    width: 8px;
+    height: 122px;
+
+    background:
+        linear-gradient(
+            to right,
+            #17151a,
+            #332a29,
+            #17151a
+        );
+
+    z-index: 7;
+}
+
+.lampPost::before {
+    content: "";
+
+    position: absolute;
+
+    top: -10px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 32px;
+    height: 13px;
+
+    border-radius: 50%;
+
+    background: #725f45;
+
+    opacity: 0.45;
+
+    box-shadow:
+        0 0 10px #725f45;
+
+    transition:
+        0.7s ease;
+}
+
+.lampPost.lampReached::before {
+    opacity: 1;
+
+    background: #ffe2a0;
+
+    box-shadow:
+        0 0 22px #ffe2a0,
+        0 0 55px rgba(255,226,160,0.65),
+        0 0 95px rgba(255,226,160,0.25);
+}
+
+.lampPost1 {
+    left: 28%;
+    top: 42%;
+}
+
+.lampPost2 {
+    right: 28%;
+    top: 58%;
+}
+
+.lampPost3 {
+    left: 34%;
+    top: 76%;
+}
+
+
+/* نوشته بالای مسیر */
+
+.nightText {
+    position: absolute;
+
+    top: 8%;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 90%;
+
+    text-align: center;
+
+    z-index: 10;
+
+    transition:
+        opacity 0.5s ease;
+}
+
+.nightText h2 {
+    font-size: 28px;
+
+    font-weight: 400;
+
+    margin-bottom: 12px;
+}
+
+.nightText p {
+    font-size: 14px;
+
+    opacity: 0.52;
+}
+
+.nightText.hide {
+    opacity: 0;
+}
+
+
+/* ==================================================
+   راهنمای لمس
+================================================== */
+
+#touchHint {
+    position: fixed;
+
+    left: 50%;
+    bottom: 18px;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 120;
+
+    display: none;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(10,10,15,0.6);
+
+    border:
+        1px solid rgba(255,255,255,0.05);
+
+    backdrop-filter:
+        blur(10px);
+
+    color: rgba(255,255,255,0.7);
+
+    pointer-events: none;
+}
+
+#touchHint span {
+    font-size: 18px;
+}
+
+#touchHint small {
+    font-size: 11px;
+}
+
+
+/* ==================================================
+   دوراهی
+================================================== */
+
+.branchScene {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #02040b,
+            #071022 60%,
+            #0b080e
+        );
+
+    animation:
+        roomAppear 1s ease;
+}
+
+.branchStars {
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        radial-gradient(
+            circle,
+            white 1px,
+            transparent 1.5px
+        );
+
+    background-size: 85px 85px;
+
+    opacity: 0.45;
+}
+
+.branchTitle {
+    position: absolute;
+
+    top: 12%;
+    left: 50%;
+
+    width: 90%;
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    z-index: 10;
+}
+
+.branchTitle h2 {
+    font-size: 28px;
+
+    font-weight: 400;
+
+    margin-bottom: 14px;
+}
+
+.branchTitle p {
+    line-height: 2;
+
+    opacity: 0.62;
+
+    font-size: 15px;
+}
+
+.branchRoad {
+    position: absolute;
+
+    bottom: -2%;
+
+    width: 175px;
+    height: 70%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #3c302d,
+            #241d1e
+        );
+
+    z-index: 3;
+}
+
+.branchRoad.left {
+    left: 8%;
+
+    transform:
+        perspective(650px)
+        rotateZ(-7deg);
+}
+
+.branchRoad.right {
+    right: 8%;
+
+    transform:
+        perspective(650px)
+        rotateZ(7deg);
+}
+
+.branchChoice {
+    position: absolute;
+
+    bottom: 12%;
+
+    z-index: 12;
+
+    border: none;
+
+    padding: 12px 22px;
+
+    border-radius: 28px;
+
+    background:
+        rgba(245,245,245,0.94);
+
+    color: #111;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease;
+}
+
+.branchChoice:active {
+    transform: scale(0.94);
+}
+
+.branchChoice.left {
+    left: 12%;
+}
+
+.branchChoice.right {
+    right: 12%;
+}
+
+
+/* ==================================================
+   پایان مسیر
+================================================== */
+
+.endScene {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #01030a,
+            #061027 56%,
+            #09070d 100%
+        );
+
+    animation:
+        roomAppear 1.2s ease;
+}
+
+.endStars {
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        radial-gradient(
+            white 1px,
+            transparent 1.4px
+        );
+
+    background-size:
+        70px 70px;
+
+    opacity: 0.62;
+
+    animation:
+        starGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes starGlow {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 0.78;
+    }
+}
+
+.endMoon {
+    position: absolute;
+
+    top: 9%;
+    right: 12%;
+
+    width: 92px;
+    height: 92px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 35%,
+            #fffef4,
+            #e4dfcf
+        );
+
+    box-shadow:
+        0 0 35px rgba(255,255,230,0.25),
+        0 0 100px rgba(255,255,230,0.09);
+}
+
+.endGround {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 38%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #15121a,
+            #07070b
+        );
+}
+
+.bench {
+    position: absolute;
+
+    left: 50%;
+    bottom: 29%;
+
+    width: 225px;
+    height: 29px;
+
+    transform:
+        translateX(-50%);
+
+    background:
+        linear-gradient(
+            to bottom,
+            #523327,
+            #2c1b16
+        );
+
+    border-radius: 5px;
+
+    box-shadow:
+        0 20px 28px rgba(0,0,0,0.5);
+
+    z-index: 8;
+}
+
+.bench::before,
+.bench::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -68px;
+
+    width: 16px;
+    height: 68px;
+
+    background: #281712;
+}
+
+.bench::before {
+    left: 30px;
+}
+
+.bench::after {
+    right: 30px;
+}
+
+.endNote {
+    position: absolute;
+
+    left: 50%;
+    bottom: 40%;
+
+    width: 90%;
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    z-index: 10;
+
+    opacity: 0;
+
+    animation:
+        endNoteAppear 2s ease forwards;
+}
+
+@keyframes endNoteAppear {
+    from {
+        opacity: 0;
+
+        transform:
+            translate(-50%, 15px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translate(-50%, 0);
+    }
+}
+
+.endNote p {
+    font-size: 18px;
+
+    line-height: 2.1;
+
+    color: rgba(255,255,255,0.8);
+}
+
+
+/* ==================================================
+   صفحه نهایی
+================================================== */
+
+.finalScreen {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 200;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 32px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #101018 0%,
+            #050507 54%,
+            #000 100%
+        );
+
+    opacity: 0;
+
+    animation:
+        finalAppear 3s ease forwards;
+}
+
+@keyframes finalAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.finalText {
+    width: min(90%, 700px);
+
+    text-align: center;
+
+    font-size: clamp(17px, 4vw, 22px);
+
+    line-height: 2.35;
+
+    color: #ececec;
+
+    animation:
+        finalTextAppear 2.5s 0.7s ease both;
+}
+
+@keyframes finalTextAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================================================
+   موبایل
+================================================== */
+
+@media (max-width: 600px) {
+
+    .table {
+        width: 245px;
+    }
+
+    .door {
+        right: 4%;
+
+        width: 105px;
+        height: 220px;
+    }
+
+    .lampPost1 {
+        left: 23%;
+    }
+
+    .lampPost2 {
+        right: 23%;
+    }
+
+    .lampPost3 {
+        left: 30%;
+    }
+
+    .branchRoad {
+        width: 125px;
+    }
+
+    .branchChoice.left {
+        left: 7%;
+    }
+
+    .branchChoice.right {
+        right: 7%;
+    }
+
+    #touchHint {
+        display: flex;
+    }
+}
